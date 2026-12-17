@@ -70,11 +70,12 @@ function ProductCard({ product }) {
 
 function Shop() {
   const { category } = useParams()
-  const [filter,setFilter] = useState(category || 'Tous')
+  const navigate = useNavigate()
   const valid = ['Tous','T-shirts','Casquettes','Sandales']
-  const active = valid.includes(category) ? category : filter
+  const active = valid.includes(category) ? category : 'Tous'
   const items = active === 'Tous' ? products : products.filter(p => p.category === active)
-  return <main className="shop-page"><div className="shop-title"><p>BOUTIQUE KING BABA</p><h1>{active === 'Tous' ? 'Toutes les pièces' : active}</h1></div><div className="filter-bar">{valid.map(name => <button className={active === name ? 'active' : ''} onClick={() => setFilter(name)} key={name}>{name}</button>)}</div><ProductGrid items={active === 'Tous' ? items : items}/></main>
+  const selectCategory = name => navigate(name === 'Tous' ? '/boutique' : `/boutique/${encodeURIComponent(name)}`)
+  return <main className="shop-page"><div className="shop-title"><p>BOUTIQUE KING BABA</p><h1>{active === 'Tous' ? 'Toutes les pièces' : active}</h1></div><div className="filter-bar">{valid.map(name => <button className={active === name ? 'active' : ''} onClick={() => selectCategory(name)} key={name}>{name}</button>)}</div><ProductGrid items={items}/></main>
 }
 
 function ProductFlip({ product, startOnBack = false }) {
