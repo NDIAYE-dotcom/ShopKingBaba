@@ -43,7 +43,7 @@ function Home() {
         <h1>KING BABA</h1>
         <h2>WEAR YOUR CROWN.</h2>
         <p className="hero-lead">Une marque de style, de caractère et d’identité.</p>
-        <div className="hero-actions"><button className="button gold" onClick={() => document.querySelector('#collection')?.scrollIntoView({behavior:'smooth'})}>DÉCOUVRIR LA COLLECTION <ArrowRight/></button><button className="button ghost" onClick={() => navigate('/boutique')}>EXPLORER LA BOUTIQUE</button></div>
+        <div className="hero-actions"><button className="button bordeaux" onClick={() => document.querySelector('#collection')?.scrollIntoView({behavior:'smooth'})}>DÉCOUVRIR LA COLLECTION <ArrowRight/></button><button className="button ghost" onClick={() => navigate('/boutique')}>EXPLORER LA BOUTIQUE</button></div>
       </div>
       <div className="hero-visual"><div className="hero-crown"></div>{heroSlides.map(([image,alt],index) => { const offset = index - heroIndex; return <img key={image} className={`hero-slide ${offset === 0 ? 'active' : offset > 0 ? 'next' : 'previous'}`} src={image} alt={alt} loading="eager"/> })}<div className="hero-dots">{heroSlides.map((slide,index) => <button key={slide[0]} className={index === heroIndex ? 'active' : ''} onClick={() => setHeroIndex(index)} aria-label={`Voir ${slide[1]}`}/>)}</div></div>
     </section>
