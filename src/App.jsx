@@ -48,7 +48,7 @@ function Home() {
       <div className="hero-visual"><div className="hero-crown"></div>{heroSlides.map(([image,alt],index) => { const offset = index - heroIndex; return <img key={image} className={`hero-slide ${offset === 0 ? 'active' : offset > 0 ? 'next' : 'previous'}`} src={image} alt={alt} loading="eager"/> })}<div className="hero-dots">{heroSlides.map((slide,index) => <button key={slide[0]} className={index === heroIndex ? 'active' : ''} onClick={() => setHeroIndex(index)} aria-label={`Voir ${slide[1]}`}/>)}</div></div>
     </section>
     <section className="category-section" id="collection"><div className="section-heading"><p>LA COLLECTION</p><h2>Choisis ta couronne</h2></div>
-      <div className="category-grid">{categories.map(([name,id,filter]) => { const product = products.find(p => p.id === id); return <button className="category-card" key={name} onClick={() => navigate(`/boutique/${filter}`)}><img src={product.imageFront} alt={name}/><span><b>{name}</b><em>Découvrir <ArrowRight/></em></span></button> })}</div>
+      <div className="category-grid">{categories.map(([name,id,filter]) => { const product = products.find(p => p.id === id); return <button className="category-card" key={name} onClick={() => { navigate(`/boutique/${encodeURIComponent(filter)}`); window.scrollTo({ top: 0, behavior: 'instant' }) }}><img src={product.imageFront || product.imageBack} alt={name}/><span><b>{name}</b><em>Découvrir <ArrowRight/></em></span></button> })}</div>
     </section>
     <section className="featured-section"><div className="section-heading"><p>NOS ESSENTIELS</p><h2>Pièces remarquables</h2></div><ProductGrid items={products.filter(p => p.featured).slice(0,8)}/></section>
   </>
@@ -63,7 +63,7 @@ function ProductCard({ product }) {
   const { addItem } = useCart()
   const quickAdd = () => addItem(product, { color: product.colors[0], size: product.category === 'T-shirts' ? 'M' : product.sizes[0], quantity:1 })
   return <article className="product-card">
-    <button className="product-image" onClick={() => navigate(`/produit/${product.id}${product.category === 'T-shirts' ? '?view=back' : ''}`)} aria-label={`Voir ${product.name}`}><img src={product.imageFront} alt={product.name} loading="lazy"/><span className="stock">{product.stock > 0 ? 'EN STOCK' : 'INDISPONIBLE'}</span></button>
+    <button className="product-image" onClick={() => navigate(`/produit/${product.id}${product.category === 'T-shirts' ? '?view=back' : ''}`)} aria-label={`Voir ${product.name}`}><img src={product.imageFront || product.imageBack} alt={product.name} loading="lazy"/><span className="stock">{product.stock > 0 ? 'EN STOCK' : 'INDISPONIBLE'}</span></button>
     <div className="product-info"><p>{product.category}</p><h3>{product.name}</h3><div className="product-bottom"><strong>{formatPrice(product.price)}</strong><button onClick={quickAdd} aria-label={`Ajouter ${product.name}`}><Plus/></button></div><button className="view-button" onClick={() => navigate(`/produit/${product.id}${product.category === 'T-shirts' ? '?view=back' : ''}`)}>VOIR LE PRODUIT</button></div>
   </article>
 }
@@ -85,6 +85,7 @@ function ProductFlip({ product, startOnBack = false }) {
     const timer = window.setTimeout(() => setBack(true), 180)
     return () => window.clearTimeout(timer)
   }, [startOnBack, product.imageBack])
+  if (!product.imageFront && product.imageBack) return <div className="single-view"><img src={product.imageBack} alt={`${product.name} dos`}/></div>
   if (!product.imageBack) return <div className="single-view"><img src={product.imageFront} alt={product.name}/></div>
   return <div className="flip-wrap"><div className={back ? 'flip-stage flipped' : 'flip-stage'} onClick={() => setBack(!back)}><div className="flip-face front"><img src={product.imageFront} alt={`${product.name} devant`}/></div><div className="flip-face reverse"><img src={product.imageBack} alt={`${product.name} dos`}/></div></div><div className="flip-controls"><button className={!back ? 'active' : ''} onClick={() => setBack(false)}>DEVANT</button><button className={back ? 'active' : ''} onClick={() => setBack(true)}>DOS</button></div></div>
 }
